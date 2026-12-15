@@ -473,7 +473,8 @@
     // Atrium expands automatically as more categories/rooms are added!
     const HALF_A = Math.max(13.0, (maxSlotsPerSide * SLOT_PITCH) / 2 + 1.0);
     const ATRIUM_H = Math.min(12.0, 8.2 + (maxSlotsPerSide - 2) * 0.8);
-    const RING_R = HALF_A - 6.8;
+    // Align the square carpet ring EXACTLY with the outermost portal axis -> ZERO corner stair-step!
+    const RING_R = ((maxSlotsPerSide - 1) / 2) * SLOT_PITCH;
 
     // Update spawn, sunlight shadow frustum, and bounce light range dynamically to match atrium size!
     playerRig.position.set(0, 0, RING_R);
